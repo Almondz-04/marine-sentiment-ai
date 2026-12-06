@@ -35,8 +35,7 @@ print("Model MarineSentiment V4 berhasil dimuat!")
 # DATABASE KOREKSI SENTIMEN
 # =====================================
 
-DATABASE = "corrections.db"
-
+DATABASE = "/tmp/corrections.db" if os.getenv("VERCEL") else "corrections.db"
 
 def init_db():
     conn = sqlite3.connect(DATABASE)
