@@ -1,0 +1,32 @@
+# Environment dan API Key
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node.js
+node_modules/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Dataset eksperimen
+/datasets/*.xlsx
+
+# Model: hanya pertahankan V4
+/models/*
+!/models/model_marine_sentiment_v4.joblib
+!/models/tfidf_marine_sentiment_v4.joblib
+
+# File eksperimen dan arsip
+/archive/
+analisis_kesalahan_v8.xlsx
+
+# File backup template
+/templates/*.backup*

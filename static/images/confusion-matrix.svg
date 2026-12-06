@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <rect width="720" height="480" rx="18" fill="#ffffff"/>
+  <text x="360" y="38" text-anchor="middle" font-family="Arial" font-size="21" font-weight="bold" fill="#082F49">Confusion Matrix - Model V4</text>
+  <text x="385" y="82" text-anchor="middle" font-family="Arial" font-size="15" fill="#475569">Prediksi</text>
+  <text x="95" y="270" text-anchor="middle" font-family="Arial" font-size="15" fill="#475569" transform="rotate(-90 95 270)">Aktual</text>
+
+  <g font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">
+    <text x="285" y="125">Positif</text>
+    <text x="405" y="125">Negatif</text>
+    <text x="525" y="125">Netral</text>
+    <text x="165" y="195">Positif</text>
+    <text x="165" y="315">Negatif</text>
+    <text x="165" y="435">Netral</text>
+  </g>
+
+  <g stroke="#ffffff" stroke-width="4">
+    <rect x="225" y="140" width="120" height="110" rx="8" fill="#0D9488"/>
+    <rect x="345" y="140" width="120" height="110" rx="8" fill="#E2E8F0"/>
+    <rect x="465" y="140" width="120" height="110" rx="8" fill="#BAE6FD"/>
+
+    <rect x="225" y="260" width="120" height="110" rx="8" fill="#E2E8F0"/>
+    <rect x="345" y="260" width="120" height="110" rx="8" fill="#0D9488"/>
+    <rect x="465" y="260" width="120" height="110" rx="8" fill="#BAE6FD"/>
+
+    <rect x="225" y="380" width="120" height="90" rx="8" fill="#BAE6FD"/>
+    <rect x="345" y="380" width="120" height="90" rx="8" fill="#BAE6FD"/>
+    <rect x="465" y="380" width="120" height="90" rx="8" fill="#0D9488"/>
+  </g>
+
+  <g font-family="Arial" font-size="27" font-weight="bold" text-anchor="middle">
+    <g fill="#ffffff">
+      <text x="285" y="205">49</text>
+      <text x="405" y="325">7</text>
+      <text x="525" y="435">16</text>
+    </g>
+    <g fill="#334155">
+      <text x="405" y="205">1</text>
+      <text x="525" y="205">8</text>
+      <text x="285" y="325">0</text>
+      <text x="525" y="325">1</text>
+      <text x="285" y="435">4</text>
+      <text x="405" y="435">4</text>
+    </g>
+  </g>
+</svg>

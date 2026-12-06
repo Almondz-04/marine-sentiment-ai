@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>MarineSentiment AI | Analisis Sentimen Wisata Bahari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}">
+</head>
+
+<body class="bg-slate-50 font-['Inter'] text-slate-800 antialiased">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+            <a href="#beranda" class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 17c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 3-2"/>
+                        <path d="M3 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 3-2"/>
+                        <path d="M12 3v4m-3-2 3 2 3-2"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-base font-extrabold tracking-tight text-slate-900">MarineSentiment<span class="text-blue-600"> AI</span></p>
+                    <p class="text-[10px] font-medium tracking-wider text-slate-500">MARINE TOURISM ANALYTICS</p>
+                </div>
+            </a>
+
+            <div class="hidden items-center gap-8 md:flex">
+                <a data-nav="dashboard" href="#dashboard" class="nav-link text-sm font-semibold text-slate-500 transition hover:text-blue-600">Dashboard</a>
+                <a data-nav="evaluasi" href="#evaluasi" class="nav-link text-sm font-semibold text-slate-500 transition hover:text-blue-600">Evaluasi Model</a>
+                <a data-nav="analisis" href="#analisis" class="nav-link text-sm font-semibold text-slate-500 transition hover:text-blue-600">Analisis YouTube</a>
+                <a data-nav="tentang-model" href="#tentang-model" class="nav-link text-sm font-semibold text-slate-500 transition hover:text-blue-600">Tentang Model</a>
+            </div>
+
+            <a href="#analisis" class="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+                Mulai Analisis
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section id="beranda" class="overflow-hidden border-b border-blue-100 bg-white">
+            <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24 lg:px-8">
+                <div>
+                    <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                        <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+                        AI-powered sentiment analysis
+                    </div>
+
+                    <h1 class="max-w-xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-5xl">
+                        Memahami Opini Wisata Bahari dengan
+                        <span class="text-blue-600">Kecerdasan Buatan.</span>
+                    </h1>
+
+                    <p class="mt-6 max-w-xl text-base leading-8 text-slate-500">
+                        Analisis sentimen komentar media sosial mengenai pariwisata bahari menggunakan TF-IDF dan algoritma Naive Bayes.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#analisis" class="rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700">
+                            Analisis Video YouTube
+                            <span class="ml-2">→</span>
+                        </a>
+                        <a href="#evaluasi" class="rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50">
+                            Lihat Evaluasi Model
+                        </a>
+                    </div>
+
+                    <div class="mt-10 flex flex-wrap gap-6 text-sm text-slate-500">
+                        <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-blue-500"></span> TF-IDF</span>
+                        <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Naive Bayes</span>
+                        <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Natural Language Processing</span>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute -inset-5 rounded-full bg-blue-100/70 blur-3xl"></div>
+                    <div class="relative rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60">
+                        <div class="mb-6 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-bold text-slate-900">Sentiment Overview</p>
+                                <p class="mt-1 text-xs text-slate-500">Distribusi data penelitian</p>
+                            </div>
+                            <span class="rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">Dataset V22</span>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <div class="mb-2 flex justify-between text-sm">
+                                    <span class="font-semibold text-slate-700">Positif</span>
+                                    <span class="font-bold text-emerald-600">64,88%</span>
+                                </div>
+                                <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                                    <div class="h-full w-[64.88%] rounded-full bg-emerald-500"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="mb-2 flex justify-between text-sm">
+                                    <span class="font-semibold text-slate-700">Netral</span>
+                                    <span class="font-bold text-amber-600">26,40%</span>
+                                </div>
+                                <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                                    <div class="h-full w-[26.40%] rounded-full bg-amber-500"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="mb-2 flex justify-between text-sm">
+                                    <span class="font-semibold text-slate-700">Negatif</span>
+                                    <span class="font-bold text-rose-600">8,72%</span>
+                                </div>
+                                <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                                    <div class="h-full w-[8.72%] rounded-full bg-rose-500"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 grid grid-cols-2 gap-3">
+                            <div class="rounded-xl bg-blue-50 p-4">
+                                <p class="text-xs font-medium text-blue-600">Total Dataset</p>
+                                <p class="mt-1 text-2xl font-extrabold text-slate-900">447</p>
+                                <p class="text-xs text-slate-500">Data komentar</p>
+                            </div>
+                            <div class="rounded-xl bg-emerald-50 p-4">
+                                <p class="text-xs font-medium text-emerald-600">Model Accuracy</p>
+                                <p class="mt-1 text-2xl font-extrabold text-slate-900">80%</p>
+                                <p class="text-xs text-slate-500">Data pengujian</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="scroll-mt-24 mx-auto max-w-7xl px-5 py-16 lg:px-8">
+            <div class="mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">Dashboard</p>
+                <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">Ringkasan Dataset</h2>
+                <p class="mt-2 text-sm text-slate-500">Gambaran distribusi data komentar wisata bahari yang digunakan.</p>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-500">Total Data</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-lg">📊</span>
+                    </div>
+                    <p class="mt-5 text-3xl font-extrabold text-slate-900">447</p>
+                    <p class="mt-1 text-xs text-slate-500">Komentar setelah preprocessing</p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-500">Positif</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-lg">😊</span>
+                    </div>
+                    <p class="mt-5 text-3xl font-extrabold text-emerald-600">290</p>
+                    <p class="mt-1 text-xs text-slate-500">64,88% dari seluruh data</p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-500">Negatif</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-lg">😞</span>
+                    </div>
+                    <p class="mt-5 text-3xl font-extrabold text-rose-600">39</p>
+                    <p class="mt-1 text-xs text-slate-500">8,72% dari seluruh data</p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-500">Netral</span>
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-lg">😐</span>
+                    </div>
+                    <p class="mt-5 text-3xl font-extrabold text-amber-600">118</p>
+                    <p class="mt-1 text-xs text-slate-500">26,40% dari seluruh data</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVALUASI MODEL -->
+        <section id="evaluasi" class="scroll-mt-24 border-y border-slate-200 bg-white py-16">
+            <div class="mx-auto max-w-7xl px-5 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">Model Evaluation</p>
+                    <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">Evaluasi Performa Model</h2>
+                    <p class="mt-2 text-sm text-slate-500">Hasil pengujian model Naive Bayes menggunakan data uji.</p>
+                </div>
+
+                <div class="mb-8 grid gap-5 md:grid-cols-3">
+                    <div class="rounded-2xl border border-blue-100 bg-blue-50/60 p-6">
+                        <p class="text-sm font-semibold text-blue-700">Accuracy</p>
+                        <p class="mt-3 text-4xl font-extrabold text-slate-900">80%</p>
+                        <p class="mt-2 text-xs text-slate-500">Ketepatan prediksi keseluruhan</p>
+                    </div>
+                    <div class="rounded-2xl border border-violet-100 bg-violet-50/60 p-6">
+                        <p class="text-sm font-semibold text-violet-700">Macro F1-Score</p>
+                        <p class="mt-3 text-4xl font-extrabold text-slate-900">74,53%</p>
+                        <p class="mt-2 text-xs text-slate-500">Rata-rata F1 setiap kelas</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                        <p class="text-sm font-semibold text-slate-600">Data Pengujian</p>
+                        <p class="mt-3 text-4xl font-extrabold text-slate-900">90</p>
+                        <p class="mt-2 text-xs text-slate-500">Data test dari dataset</p>
+                    </div>
+                </div>
+
+                <div class="grid gap-5 lg:grid-cols-2">
+                    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                        <h3 class="font-bold text-slate-900">Distribusi Sentimen</h3>
+                        <p class="mt-1 text-xs text-slate-500">Perbandingan jumlah setiap kategori sentimen.</p>
+                        <img src="{{ url_for('static', filename='images/distribusi-sentimen.svg') }}"
+                             alt="Grafik distribusi sentimen"
+                             class="mx-auto mt-5 h-auto w-full max-w-xl"
+                             loading="lazy">
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                        <h3 class="font-bold text-slate-900">Confusion Matrix</h3>
+                        <p class="mt-1 text-xs text-slate-500">Perbandingan label aktual dan hasil prediksi.</p>
+                        <img src="{{ url_for('static', filename='images/confusion-matrix.svg') }}"
+                             alt="Confusion matrix model"
+                             class="mx-auto mt-5 h-auto w-full max-w-xl"
+                             loading="lazy">
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2">
+                        <h3 class="font-bold text-slate-900">Perbandingan Akurasi</h3>
+                        <p class="mt-1 text-xs text-slate-500">Visualisasi perbandingan hasil akurasi model.</p>
+                        <img src="{{ url_for('static', filename='images/perbandingan-akurasi.svg') }}"
+                             alt="Grafik perbandingan akurasi"
+                             class="mx-auto mt-5 h-auto w-full max-w-2xl"
+                             loading="lazy">
+                    </div>
+                </div>
+
+                <div class="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 p-6">
+                    <h3 class="font-bold text-slate-900">Ringkasan Hasil Evaluasi</h3>
+                    <p class="mt-2 text-sm leading-7 text-slate-600">
+                        Model memperoleh akurasi sebesar 80% pada 90 data pengujian.
+                        Macro F1-Score sebesar 74,53% menunjukkan performa rata-rata
+                        model pada ketiga kelas sentimen. Hasil ini dapat digunakan
+                        untuk melihat kemampuan model dalam mengklasifikasikan
+                        opini mengenai pariwisata bahari.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALISIS YOUTUBE -->
+        <section id="analisis" class="scroll-mt-24 mx-auto max-w-7xl px-5 py-16 lg:px-8">
+            <div class="mb-8">
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">Interactive Analysis</p>
+                <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">Analisis Sentimen YouTube</h2>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+                    Masukkan tautan video YouTube untuk mengambil komentar dan mengklasifikasikannya menjadi sentimen positif, negatif, atau netral.
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+                <form id="youtube-form">
+                    <div class="grid gap-5 md:grid-cols-[1fr_190px_auto] md:items-end">
+                        <div>
+                            <label for="youtube-url" class="mb-2 block text-sm font-semibold text-slate-700">Link Video YouTube</label>
+                            <input
+                                id="youtube-url"
+                                type="url"
+                                placeholder="https://www.youtube.com/watch?v=..."
+                                required
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+                        </div>
+
+                        <div>
+                            <label for="max-comments" class="mb-2 block text-sm font-semibold text-slate-700">Jumlah Komentar</label>
+                            <select id="max-comments" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+                                <option value="50">50 komentar</option>
+                                <option value="100" selected>100 komentar</option>
+                                <option value="200">200 komentar</option>
+                                <option value="300">300 komentar</option>
+                                <option value="500">500 komentar</option>
+                            </select>
+                        </div>
+
+                        <button id="submit-button" type="submit" class="rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+                            Analisis Video →
+                        </button>
+                    </div>
+                </form>
+
+                <div id="error-message" class="mt-5 hidden rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700"></div>
+            </div>
+
+            <!-- HASIL ANALISIS -->
+            <div id="result" class="mt-8 hidden space-y-6">
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Video yang dianalisis</p>
+                            <h3 id="analyzed-video-id" class="mt-2 break-words text-lg font-bold text-slate-900">Judul video</h3>
+                            <a id="analyzed-video-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-800">
+                                Buka video YouTube ↗
+                            </a>
+                        </div>
+                        <div class="rounded-xl bg-blue-50 px-4 py-3">
+                            <p class="text-xs font-medium text-blue-600">Komentar dianalisis</p>
+                            <p id="total-comments" class="mt-1 text-2xl font-extrabold text-slate-900">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid gap-5 sm:grid-cols-3">
+                    <div class="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
+                        <p class="text-sm font-semibold text-emerald-700">Positif</p>
+                        <p id="positive-count" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
+                        <p class="mt-1 text-xs text-slate-500">Komentar positif</p>
+                    </div>
+                    <div class="rounded-2xl border border-rose-100 bg-white p-5 shadow-sm">
+                        <p class="text-sm font-semibold text-rose-700">Negatif</p>
+                        <p id="negative-count" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
+                        <p class="mt-1 text-xs text-slate-500">Komentar negatif</p>
+                    </div>
+                    <div class="rounded-2xl border border-amber-100 bg-white p-5 shadow-sm">
+                        <p class="text-sm font-semibold text-amber-700">Netral</p>
+                        <p id="neutral-count" class="mt-3 text-3xl font-extrabold text-slate-900">0</p>
+                        <p class="mt-1 text-xs text-slate-500">Komentar netral</p>
+                    </div>
+                </div>
+
+                <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <h3 class="font-bold text-slate-900">Visualisasi Sentimen</h3>
+                        <p class="mt-1 text-xs text-slate-500">Proporsi hasil klasifikasi komentar.</p>
+                        <div class="mx-auto mt-5 max-w-sm">
+                            <canvas id="sentiment-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <h3 class="font-bold text-slate-900">Interpretasi Hasil</h3>
+                        <p class="mt-2 text-sm leading-7 text-slate-500">
+                            Grafik menunjukkan jumlah komentar yang diklasifikasikan
+                            oleh model ke dalam tiga kategori sentimen. Gunakan hasil
+                            ini untuk melihat kecenderungan opini pengguna terhadap
+                            video wisata bahari yang dianalisis.
+                        </p>
+                        <div class="mt-5 space-y-3 text-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="h-3 w-3 rounded-full bg-emerald-500"></span>
+                                <span class="text-slate-600">Positif — opini atau pengalaman baik</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="h-3 w-3 rounded-full bg-rose-500"></span>
+                                <span class="text-slate-600">Negatif — kritik atau pengalaman buruk</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="h-3 w-3 rounded-full bg-amber-500"></span>
+                                <span class="text-slate-600">Netral — opini yang cenderung informatif</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABEL KOMENTAR -->
+                <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 p-6">
+                        <div>
+                            <h3 class="font-bold text-slate-900">Detail Komentar</h3>
+                            <p class="mt-1 text-xs text-slate-500">Daftar komentar dan hasil klasifikasi model.</p>
+                        </div>
+
+                        <div>
+                            <label for="sentiment-filter" class="sr-only">Filter sentimen</label>
+                            <select id="sentiment-filter" class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                                <option value="all">Semua Sentimen</option>
+                                <option value="positive">Positif</option>
+                                <option value="negative">Negatif</option>
+                                <option value="neutral">Netral</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[600px] text-left text-sm">
+                            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                                <tr>
+                                    <th class="px-4 py-4 font-bold">No.</th>
+                                    <th class="px-4 py-4 font-bold">Komentar</th>
+                                    <th class="px-4 py-4 font-bold">Sentimen</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comments-table" class="divide-y divide-slate-100">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG MODEL -->
+        <section id="tentang-model" class="scroll-mt-24 border-t border-slate-200 bg-white py-16">
+            <div class="mx-auto max-w-7xl px-5 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">Technology</p>
+                    <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">Tentang Model AI</h2>
+                    <p class="mt-2 text-sm text-slate-500">Teknologi yang digunakan dalam sistem analisis sentimen.</p>
+                </div>
+
+                <div class="grid gap-5 md:grid-cols-2">
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-xl">🧠</div>
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">Multinomial Naive Bayes</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                            Algoritma klasifikasi berbasis probabilitas yang digunakan
+                            untuk menentukan kategori sentimen berdasarkan pola kata
+                            dalam komentar.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-xl">🔤</div>
+                        <h3 class="mt-5 text-lg font-bold text-slate-900">TF-IDF</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-600">
+                            Teknik pembobotan kata yang mengubah teks menjadi
+                            representasi numerik berdasarkan tingkat kepentingan
+                            kata dalam dokumen.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-5">
+                        <div>
+                            <p class="text-sm font-bold text-blue-800">Model yang digunakan</p>
+                            <p class="mt-1 text-lg font-extrabold text-slate-900">MarineSentiment V4</p>
+                            <p class="mt-1 text-sm text-slate-600">Multinomial Naive Bayes + TF-IDF</p>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <p class="text-xs font-semibold text-blue-700">AKURASI MODEL</p>
+                            <p class="mt-1 text-3xl font-extrabold text-blue-700">80%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white">
+        <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between lg:px-8">
+            <div>
+                <p class="text-base font-extrabold">MarineSentiment <span class="text-blue-400">AI</span></p>
+                <p class="mt-1 text-xs text-slate-400">Analisis Sentimen Pariwisata Bahari</p>
+            </div>
+            <p class="text-xs text-slate-400">Proyek Mata Kuliah Kecerdasan Buatan · Teknik Informatika UMRAH · 2026</p>
+        </div>
+    </footer>
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JAVASCRIPT ANALISIS YOUTUBE -->
+    <script>
+    const form = document.getElementById("youtube-form");
+    const urlInput = document.getElementById("youtube-url");
+    const maxCommentsInput = document.getElementById("max-comments");
+    const submitButton = document.getElementById("submit-button");
+
+    const result = document.getElementById("result");
+    const errorMessage = document.getElementById("error-message");
+
+    let sentimentChart = null;
+
+    const sentimentFilter = document.getElementById("sentiment-filter");
+    const commentsTable = document.getElementById("comments-table");
+
+    function filterComments() {
+        const selectedSentiment = sentimentFilter.value;
+        const rows = commentsTable.querySelectorAll("tr");
+
+        rows.forEach((row) => {
+            const rowSentiment = row.dataset.sentiment;
+
+            if (selectedSentiment === "all" || rowSentiment === selectedSentiment) {
+                row.classList.remove("hidden");
+            } else {
+                row.classList.add("hidden");
+            }
+        });
+    }
+
+    sentimentFilter.addEventListener("change", filterComments);
+
+    const centerTextPlugin = {
+        id: "centerText",
+
+        afterDraw(chart) {
+            const { ctx, chartArea } = chart;
+            if (!chartArea) return;
+
+            const total = chart.data.datasets[0].data.reduce(
+                (sum, value) => sum + Number(value), 0
+            );
+
+            const centerX = (chartArea.left + chartArea.right) / 2;
+            const centerY = (chartArea.top + chartArea.bottom) / 2;
+
+            ctx.save();
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.font = "bold 28px sans-serif";
+            ctx.fillStyle = "#0F172A";
+            ctx.fillText(total, centerX, centerY - 8);
+            ctx.font = "13px sans-serif";
+            ctx.fillStyle = "#64748B";
+            ctx.fillText("Total Komentar", centerX, centerY + 17);
+            ctx.restore();
+        }
+    };
+
+    function updateSentimentChart(counts) {
+        const ctx = document.getElementById("sentiment-chart").getContext("2d");
+
+        const chartData = {
+            labels: ["Positif", "Negatif", "Netral"],
+            datasets: [{
+                data: [counts.positive, counts.negative, counts.neutral],
+                backgroundColor: ["#22C55E", "#EF4444", "#F59E0B"],
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        };
+
+        if (sentimentChart) {
+            sentimentChart.data = chartData;
+            sentimentChart.update();
+        } else {
+            sentimentChart = new Chart(ctx, {
+                type: "doughnut",
+                data: chartData,
+                plugins: [centerTextPlugin],
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { position: "bottom" }
+                    }
+                }
+            });
+        }
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const url = urlInput.value.trim();
+        const maxComments = Number(maxCommentsInput.value);
+
+        submitButton.disabled = true;
+        submitButton.innerHTML = `
+            <span class="flex items-center justify-center gap-3">
+                <span class="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                Sedang menganalisis...
+            </span>
+        `;
+
+        result.classList.add("hidden");
+        errorMessage.classList.add("hidden");
+
+        try {
+            const response = await fetch("/analyze-youtube", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    url: url,
+                    max_comments: maxComments
+                })
+            });
+
+            const data = await response.json();
+
+            console.log("Status:", response.status);
+            console.log("Data dari Flask:", data);
+
+            if (!response.ok) {
+                throw new Error(data.error || "Analisis gagal.");
+            }
+
+            document.getElementById("analyzed-video-id").textContent =
+                data.video_title || "Judul video tidak tersedia";
+
+            document.getElementById("analyzed-video-link").href =
+                `https://www.youtube.com/watch?v=${encodeURIComponent(data.video_id)}`;
+
+            document.getElementById("total-comments").textContent = data.total_comments;
+            document.getElementById("positive-count").textContent = data.sentiment_counts.positive;
+            document.getElementById("negative-count").textContent = data.sentiment_counts.negative;
+            document.getElementById("neutral-count").textContent = data.sentiment_counts.neutral;
+
+            updateSentimentChart(data.sentiment_counts);
+
+            const table = document.getElementById("comments-table");
+            table.innerHTML = "";
+
+            const sentimentConfig = {
+                positive: { label: "POSITIF", style: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+                positif: { label: "POSITIF", style: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+                negative: { label: "NEGATIF", style: "bg-rose-50 text-rose-700 border-rose-200" },
+                negatif: { label: "NEGATIF", style: "bg-rose-50 text-rose-700 border-rose-200" },
+                neutral: { label: "NETRAL", style: "bg-amber-50 text-amber-700 border-amber-200" },
+                netral: { label: "NETRAL", style: "bg-amber-50 text-amber-700 border-amber-200" }
+            };
+
+            if (!data.results || data.results.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 3;
+                cell.className = "p-8 text-center text-slate-500";
+                cell.textContent = "Tidak ada komentar yang berhasil dianalisis.";
+                row.appendChild(cell);
+                table.appendChild(row);
+            } else {
+                data.results.forEach((item, index) => {
+                    const row = document.createElement("tr");
+
+                    row.className = "transition-colors duration-200 hover:bg-blue-50 " +
+                        (index % 2 === 0 ? "bg-white" : "bg-slate-50");
+
+                    const numberCell = document.createElement("td");
+                    numberCell.className = "px-4 py-4 align-top text-slate-400 font-medium tabular-nums";
+                    numberCell.textContent = index + 1;
+
+                    const commentCell = document.createElement("td");
+                    commentCell.className = "px-4 py-4 min-w-64 max-w-2xl text-slate-700 leading-relaxed break-words";
+                    commentCell.textContent = item.comment || "-";
+
+                    const sentimentCell = document.createElement("td");
+                    sentimentCell.className = "px-4 py-4 align-top";
+
+                    const sentiment = String(item.sentiment || "").toLowerCase();
+
+                    if (sentiment === "positive" || sentiment === "positif") {
+                        row.dataset.sentiment = "positive";
+                    } else if (sentiment === "negative" || sentiment === "negatif") {
+                        row.dataset.sentiment = "negative";
+                    } else if (sentiment === "neutral" || sentiment === "netral") {
+                        row.dataset.sentiment = "neutral";
+                    } else {
+                        row.dataset.sentiment = "unknown";
+                    }
+
+                    const config = sentimentConfig[sentiment] || {
+                        label: "TIDAK DIKETAHUI",
+                        style: "bg-slate-100 text-slate-600 border-slate-200"
+                    };
+
+                    const badge = document.createElement("span");
+                    badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border whitespace-nowrap " + config.style;
+                    badge.textContent = config.label;
+
+                    sentimentCell.appendChild(badge);
+                    row.appendChild(numberCell);
+                    row.appendChild(commentCell);
+                    row.appendChild(sentimentCell);
+                    table.appendChild(row);
+                });
+
+                filterComments();
+            }
+
+            result.classList.remove("hidden");
+
+        } catch (error) {
+            errorMessage.textContent =
+                error.message === "Failed to fetch"
+                ? "Tidak dapat terhubung ke server Flask. Pastikan Flask masih berjalan."
+                : error.message;
+
+            errorMessage.classList.remove("hidden");
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML = "Analisis Video →";
+        }
+    });
+
+    // NAVBAR ACTIVE STATE
+    const navLinks = document.querySelectorAll(".nav-link");
+    const navSections = document.querySelectorAll("#dashboard, #evaluasi, #analisis, #tentang-model");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                navLinks.forEach((link) => {
+                    link.classList.remove("text-blue-600");
+                    link.classList.add("text-slate-500");
+
+                    if (link.dataset.nav === entry.target.id) {
+                        link.classList.remove("text-slate-500");
+                        link.classList.add("text-blue-600");
+                    }
+                });
+            }
+        });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+
+    navSections.forEach((section) => observer.observe(section));
+    </script>
+
+</body>
+</html>

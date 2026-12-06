@@ -1,0 +1,9 @@
+Flask
+scikit-learn==1.6.1
+joblib
+pandas
+Sastrawi
+google-api-python-client
+gunicorn
+python-dotenv
+openpyxl
